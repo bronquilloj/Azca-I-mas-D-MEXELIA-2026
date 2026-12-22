@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validación de personal</title>
+<style>
+  :root { --tinta:#1d2733; --suave:#5b6878; --linea:#d9dee5; --fondo:#f6f7f9; --acento:#1f5fa8;
+          --aviso:#8a4b00; --aviso-fondo:#fff3df; --ok:#17663a; --ok-fondo:#e6f4ea; --mal:#a32020; --mal-fondo:#fdeaea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--tinta); background:var(--fondo); }
+  header { background:#fff; border-bottom:1px solid var(--linea); padding:16px 24px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:16px; margin:24px 0 8px; }
+  .meta { color:var(--suave); font-size:13px; }
+  .estimacion { margin:12px 0 0; padding:10px 14px; background:var(--aviso-fondo); border:1px solid #f0c98a; border-radius:6px; color:var(--aviso); font-weight:600; }
+  .estimacion ul { margin:6px 0 0 18px; padding:0; font-weight:400; }
+  nav { display:flex; gap:4px; padding:0 24px; background:#fff; border-bottom:1px solid var(--linea); position:sticky; top:0; z-index:2; }
+  nav button { border:0; background:none; padding:10px 14px; font:inherit; color:var(--suave); cursor:pointer; border-bottom:3px solid transparent; }
+  nav button[aria-selected="true"] { color:var(--acento); border-bottom-color:var(--acento); font-weight:600; }
+  main { padding:8px 24px 40px; max-width:1400px; }
+  section[hidden] { display:none; }
+  .tarjetas { display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
+  .tarjeta { background:#fff; border:1px solid var(--linea); border-radius:8px; padding:12px 16px; min-width:200px; }
+  .tarjeta .rotulo { color:var(--suave); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .tarjeta .valor { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .tarjeta .nota { color:var(--suave); font-size:12px; }
+  table { border-collapse:collapse; background:#fff; border:1px solid var(--linea); font-variant-numeric:tabular-nums; }
+  th, td { padding:5px 9px; border-bottom:1px solid var(--linea); text-align:left; vertical-align:top; }
+  th { background:#eef1f5; font-weight:600; font-size:12px; position:sticky; top:41px; }
+  td.n, th.n { text-align:right; }
+  tfoot td { font-weight:600; background:#f2f4f7; }
+  .cuadre { margin:16px 0; padding:10px 14px; border-radius:6px; font-weight:600; }
+  .cuadre.ok { background:var(--ok-fondo); color:var(--ok); }
+  .cuadre.mal { background:var(--mal-fondo); color:var(--mal); }
+  .cuadre.editado { background:var(--aviso-fondo); color:var(--aviso); }
+  .chip { display:inline-block; padding:0 6px; margin:0 2px 2px 0; border-radius:10px; font-size:11px; background:var(--aviso-fondo); color:var(--aviso); border:1px solid #f0c98a; white-space:nowrap; }
+  .barra { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  .barra label { color:var(--suave); font-size:13px; }
+  input[type=number] { width:100px; font:inherit; padding:2px 4px; border:1px solid var(--linea); border-radius:4px; text-align:right; background:#fffdf3; }
+  button.sec { font:inherit; font-size:13px; padding:4px 10px; border:1px solid var(--linea); background:#fff; border-radius:4px; cursor:pointer; }
+  .celda { font-family:ui-monospace, Consolas, monospace; font-size:12px; color:var(--suave); }
+  .vacio { color:var(--suave); font-style:italic; padding:8px 0; }
+  .scroll { overflow:auto; max-height:70vh; }
+  a.enlace { color:var(--acento); cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo"></h1>
+  <div class="meta" id="meta"></div>
+  <div class="estimacion" id="aviso-estimacion"></div>
+</header>
+<nav role="tablist">
+  <button role="tab" data-panel="resumen" aria-selected="true">Resumen</button>
+  <button role="tab" data-panel="personal">Personal</button>
+  <button role="tab" data-panel="lineas">Líneas de horas</button>
+  <button role="tab" data-panel="gastos">Gastos externos</button>
+  <button role="tab" data-panel="avisos">Avisos y preguntas</button>
+</nav>
+<main>
+  <section id="panel-resumen">
+    <div class="tarjetas">
+      <div class="tarjeta" id="tarjeta-personal"><div class="rotulo">Coste de personal</div><div class="valor"></div><div class="nota"></div></div>
+      <div class="tarjeta" id="tarjeta-gasto-externo"><div class="rotulo">Gasto externo</div><div class="valor"></div><div class="nota"></div></div>
+      <div class="tarjeta" id="tarjeta-total"><div class="rotulo">Total</div><div class="valor"></div><div class="nota"></div></div>
+    </div>
+    <div class="cuadre" id="cuadre"></div>
+    <h2>Por anualidad</h2>
+    <div class="barra"><button class="sec" data-csv="tabla-anio">Exportar CSV</button></div>
+    <table id="tabla-anio"></table>
+    <h2>Por paquete de trabajo</h2>
+    <div class="barra"><button class="sec" data-csv="tabla-pt">Exportar CSV</button></div>
+    <table id="tabla-pt"></table>
+    <h2>Por tarea</h2>
+    <div class="barra"><button class="sec" data-csv="tabla-tarea">Exportar CSV</button></div>
+    <table id="tabla-tarea"></table>
+    <h2>Preguntas a contabilidad e importe que depende de cada una</h2>
+    <p class="meta">Estados leídos de <code>docs/08-preguntas-contabilidad.md</code> al generar esta versión.</p>
+    <div class="barra"><button class="sec" data-csv="tabla-preguntas">Exportar CSV</button></div>
+    <table id="tabla-preguntas"></table>
+  </section>
+
+  <section id="panel-personal" hidden>
+    <p class="meta">Coste/hora = coste anual imputable ÷ horas anuales de convenio (RP-02). Si no se rellenan las dos celdas, se usa el coste/hora provisional, que es un supuesto. Lo que edites se guarda en este navegador.</p>
+    <div class="barra">
+      <button class="sec" id="restablecer">Restablecer costes</button>
+      <button class="sec" data-csv="tabla-personas">Exportar CSV</button>
+    </div>
+    <div class="scroll"><table id="tabla-personas"></table></div>
+    <p class="meta" id="sin-horas"></p>
+  </section>
+
+  <section id="panel-lineas" hidden>
+    <p class="meta">Una línea por cada celda de horas de una fila de tarea, con su celda de origen.</p>
+    <div class="barra">
+      <label>Persona <select id="filtro-persona"></select></label>
+      <label>Año <select id="filtro-anio"></select></label>
+      <label>PT <select id="filtro-pt"></select></label>
+      <label><input type="checkbox" id="filtro-provisional"> Solo coste provisional</label>
+      <button class="sec" data-csv="tabla-lineas">Exportar CSV</button>
+      <span class="meta" id="lineas-contador"></span>
+    </div>
+    <div class="scroll"><table id="tabla-lineas"></table></div>
+  </section>
+
+  <section id="panel-gastos" hidden>
+    <div class="vacio" id="gastos-mensaje"></div>
+  </section>
+
+  <section id="panel-avisos" hidden>
+    <h2>Avisos del origen</h2>
+    <p class="meta">Diferencias en el propio Excel de origen entre los subtotales y sus filas de detalle. No se corrigen: se preguntan a contabilidad.</p>
+    <div id="avisos-origen"></div>
+    <h2>Supuestos por línea</h2>
+    <div class="barra"><button class="sec" data-csv="tabla-supuestos">Exportar CSV</button></div>
+    <table id="tabla-supuestos"></table>
+  </section>
+</main>
+
+<script id="datos" type="application/json">/*__DATOS__*/null</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("datos").textContent);
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const CLAVE = "mexelia-v" + D.version + "-costes";
+
+// Formato español con separador de miles siempre (Intl no agrupa 4 cifras en es-ES).
+function num(x, dec) {
+  const s = Math.abs(x).toFixed(dec);
+  const [ent, frac] = s.split(".");
+  const conMiles = ent.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (x < 0 ? "−" : "") + conMiles + (frac ? "," + frac : "");
+}
+const eur = x => num(x, 2) + " €";
+const h = x => num(x, Number.isInteger(x) ? 0 : 2);
+// Redondeo a céntimos, mitad hacia arriba, como ROUND de Excel (RP-06).
+const r2 = x => Math.round(Number((x * 100).toPrecision(15))) / 100;
+const centimos = x => Math.round(x * 100);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const mesTxt = (a, m) => MESES[m - 1] + "-" + a;
+
+// ---------- Costes editables ----------
+function leerEdiciones() {
+  try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; }
+}
+let EDIC = leerEdiciones();
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(EDIC)); } catch (e) {} }
+function costeHora(bloque, anio, original) {
+  const e = EDIC[bloque + "|" + anio];
+  if (e && e.coste_anual > 0 && e.horas_convenio > 0) return { valor: e.coste_anual / e.horas_convenio, editado: true };
+  return { valor: original, editado: false };
+}
+function lineasActuales() {
+  return D.lineas.map(l => {
+    const ch = costeHora(l.bloque, l.anio, l.coste_hora);
+    const coste = ch.editado ? r2(l.horas * ch.valor) : l.coste;
+    const sup = ch.editado ? l.supuestos.filter(p => p !== "P-04" && p !== "P-05") : l.supuestos;
+    return Object.assign({}, l, { coste_hora: ch.valor, coste: coste, supuestos: sup, editado: ch.editado });
+  });
+}
+function sumar(ls, f) { return ls.reduce((s, l) => s + centimos(f(l)), 0) / 100; }
+function agrupar(ls, clave) {
+  const m = new Map();
+  for (const l of ls) {
+    const k = clave(l);
+    const v = m.get(k) || { horas: 0, cent: 0 };
+    v.horas += l.horas; v.cent += centimos(l.coste); m.set(k, v);
+  }
+  for (const v of m.values()) v.coste = v.cent / 100;
+  return m;
+}
+
+// ---------- Pintado ----------
+function tabla(id, cab, filas, pie) {
+  const t = document.getElementById(id);
+  const th = cab.map(c => `<th class="${c.n ? "n" : ""}">${esc(c.t)}</th>`).join("");
+  const tr = filas.map(f => "<tr>" + f.map((v, i) => `<td class="${cab[i].n ? "n" : ""}${cab[i].cls ? " " + cab[i].cls : ""}">${cab[i].html ? v : esc(v)}</td>`).join("") + "</tr>").join("");
+  const tf = pie ? "<tfoot><tr>" + pie.map((v, i) => `<td class="${cab[i].n ? "n" : ""}">${esc(v)}</td>`).join("") + "</tr></tfoot>" : "";
+  t.innerHTML = `<thead><tr>${th}</tr></thead><tbody>${tr}</tbody>${tf}`;
+}
+
+function pintarCabecera() {
+  document.title = D.proyecto + " · Validación de personal " + D.etiqueta_anualidad + " · v" + D.version;
+  document.getElementById("titulo").textContent = D.proyecto + " · Validación del coste de personal " + D.etiqueta_anualidad;
+  document.getElementById("meta").innerHTML =
+    `Versión <b>v${esc(D.version)}</b> · generada el ${esc(D.generado)} (commit <code>${esc(D.commit)}</code>) · ` +
+    `origen: <code>${esc(D.origen.original)}</code>, hoja «${esc(D.origen.hoja)}» · anualidades: ${D.anualidades.join(" y ")}, por separado (D-009)`;
+  const sup = Object.entries(D.supuestos).map(([p, t]) => `<li>${esc(t)} (${esc(p)})</li>`).join("");
+  document.getElementById("aviso-estimacion").innerHTML = esc(D.aviso_estimacion) +
+    ". No es una justificación: es un borrador para que contabilidad revise los cálculos." +
+    `<ul>${sup}<li>Gasto externo: ${esc(D.gasto_externo.motivo)}</li></ul>`;
+}
+
+function pintarResumen(ls) {
+  const personal = sumar(ls, l => l.coste);
+  const horas = ls.reduce((s, l) => s + l.horas, 0);
+  const editado = ls.some(l => l.editado);
+  const tarj = (id, v, nota) => { const e = document.getElementById(id); e.querySelector(".valor").textContent = eur(v); e.querySelector(".nota").textContent = nota; };
+  tarj("tarjeta-personal", personal, h(horas) + " h · " + ls.length + " líneas");
+  tarj("tarjeta-gasto-externo", D.gasto_externo.total, D.gasto_externo.motivo);
+  tarj("tarjeta-total", personal + D.gasto_externo.total, "Personal + gasto externo");
+
+  const c = document.getElementById("cuadre");
+  const python = D.resumen.total;
+  const sinEdic = sumar(D.lineas, l => l.coste);
+  if (centimos(sinEdic) !== centimos(python)) {
+    c.className = "cuadre mal";
+    c.textContent = `El total de las líneas (${eur(sinEdic)}) NO cuadra con el cálculo en Python (${eur(python)}).`;
+  } else if (editado) {
+    c.className = "cuadre editado";
+    c.textContent = `Con los costes editados, el total es ${eur(personal)}: ${eur(r2(personal - python))} de diferencia con el cálculo en Python (${eur(python)}), que usa el coste provisional.`;
+  } else {
+    c.className = "cuadre ok";
+    c.textContent = `El total cuadra con el cálculo en Python: ${eur(python)}.`;
+  }
+
+  const pa = agrupar(ls, l => l.anio);
+  tabla("tabla-anio", [{t:"Año"},{t:"Horas",n:1},{t:"Coste (€)",n:1}],
+    D.anualidades.map(a => { const v = pa.get(a) || {horas:0,coste:0}; return [a, h(v.horas), num(v.coste,2)]; }),
+    ["Total", h(horas), num(personal,2)]);
+
+  const pp = agrupar(ls, l => l.pt + "|" + l.anio);
+  const ptT = agrupar(ls, l => l.pt);
+  const cabPt = [{t:"PT"},{t:"Título"}];
+  D.anualidades.forEach(a => cabPt.push({t:"Horas " + a, n:1}, {t:"Coste " + a + " (€)", n:1}));
+  cabPt.push({t:"Horas", n:1}, {t:"Coste (€)", n:1});
+  tabla("tabla-pt", cabPt, Object.keys(D.titulos_pt).map(pt => {
+    const f = ["PT" + pt, D.titulos_pt[pt]];
+    D.anualidades.forEach(a => { const v = pp.get(pt + "|" + a) || {horas:0,coste:0}; f.push(h(v.horas), num(v.coste,2)); });
+    const t = ptT.get(Number(pt)) || {horas:0,coste:0}; f.push(h(t.horas), num(t.coste,2));
+    return f;
+  }), ["Total", ""].concat(...D.anualidades.map(a => { const v = pa.get(a) || {horas:0,coste:0}; return [h(v.horas), num(v.coste,2)]; }), [h(horas), num(personal,2)]));
+
+  const pt2 = agrupar(ls, l => l.tarea + "|" + l.anio);
+  const tareas = Object.keys(D.titulos_tarea).sort((x, y) => x.split(".").map(Number)[0] - y.split(".").map(Number)[0] || x.split(".").map(Number)[1] - y.split(".").map(Number)[1]);
+  const cabT = [{t:"Tarea"},{t:"Título"}];
+  D.anualidades.forEach(a => cabT.push({t:"Horas " + a, n:1}, {t:"Coste " + a + " (€)", n:1}));
+  tabla("tabla-tarea", cabT, tareas.filter(t => D.anualidades.some(a => pt2.has(t + "|" + a))).map(t => {
+    const f = [t, D.titulos_tarea[t]];
+    D.anualidades.forEach(a => { const v = pt2.get(t + "|" + a) || {horas:0,coste:0}; f.push(h(v.horas), num(v.coste,2)); });
+    return f;
+  }));
+
+  tabla("tabla-preguntas", [{t:"ID"},{t:"Tema"},{t:"Prioridad"},{t:"Estado"},{t:"Enviada"},{t:"Respondida"},{t:"Importe que depende (€)",n:1},{t:"Líneas",n:1}],
+    D.preguntas.map(q => {
+      let imp = "—", nl = "—";
+      if (q.importe_dependiente != null) {
+        const lsQ = ls.filter(l => l.supuestos.includes(q.id));
+        imp = num(sumar(lsQ, l => l.coste), 2); nl = lsQ.length;
+      }
+      return [q.id, q.tema, q.prioridad, q.estado, q.enviada || "—", q.respondida || "—", imp, nl];
+    }));
+}
+
+function pintarPersonal(ls) {
+  const pa = agrupar(ls, l => l.bloque + "|" + l.anio);
+  const cab = [{t:"Persona"},{t:"Titulación"},{t:"Cargo"},{t:"Año"},{t:"Horas",n:1},
+    {t:"Coste anual (€)",n:1,html:1},{t:"Horas convenio",n:1,html:1},{t:"Coste/hora (€)",n:1},{t:"Coste (€)",n:1},{t:"Origen del coste"},{t:"",html:1}];
+  const filas = [];
+  for (const p of D.personas) {
+    for (const a of D.anualidades) {
+      const v = pa.get(p.bloque + "|" + a);
+      if (!v) continue;
+      const e = EDIC[p.bloque + "|" + a] || {};
+      const ch = costeHora(p.bloque, a, D.parametros.coste_hora_provisional);
+      filas.push([p.id, p.titulacion || "", p.cargo || "", a, h(v.horas),
+        `<input type="number" min="0" step="0.01" data-clave="${p.bloque}|${a}" data-campo="coste_anual" value="${e.coste_anual || ""}">`,
+        `<input type="number" min="0" step="1" data-clave="${p.bloque}|${a}" data-campo="horas_convenio" value="${e.horas_convenio || ""}">`,
+        num(ch.valor, 4), num(v.coste, 2), ch.editado ? "Editado aquí" : "Provisional (P-04, P-05)",
+        `<a class="enlace" data-ver="${esc(p.id)}" data-anio="${a}">ver líneas</a>`]);
+    }
+  }
+  const tot = sumar(ls, l => l.coste);
+  tabla("tabla-personas", cab, filas, ["Total", "", "", "", h(ls.reduce((s, l) => s + l.horas, 0)), "", "", "", num(tot, 2), "", ""]);
+  document.getElementById("sin-horas").textContent = D.personas_sin_horas.length
+    ? "Sin horas en " + D.anualidades.join(" y ") + ": " + D.personas_sin_horas.join(", ") + "." : "";
+}
+
+function opciones(sel, valores, etiquetas) {
+  sel.innerHTML = `<option value="">Todas</option>` + valores.map((v, i) => `<option value="${esc(v)}">${esc(etiquetas ? etiquetas[i] : v)}</option>`).join("");
+}
+function pintarLineas(ls) {
+  const fp = document.getElementById("filtro-persona").value, fa = document.getElementById("filtro-anio").value,
+        ft = document.getElementById("filtro-pt").value, fv = document.getElementById("filtro-provisional").checked;
+  const sel = ls.filter(l => (!fp || l.persona === fp) && (!fa || String(l.anio) === fa) && (!ft || String(l.pt) === ft) && (!fv || l.supuestos.includes("P-04")));
+  tabla("tabla-lineas", [{t:"Persona"},{t:"PT"},{t:"Tarea"},{t:"Mes"},{t:"Horas",n:1},{t:"Coste/hora (€)",n:1},{t:"Coste (€)",n:1},{t:"Celda de origen",cls:"celda"},{t:"Supuestos",html:1}],
+    sel.map(l => [l.persona, "PT" + l.pt, l.tarea, mesTxt(l.anio, l.mes), h(l.horas), num(l.coste_hora, 4), num(l.coste, 2), l.celda,
+      l.supuestos.map(p => `<span class="chip" title="${esc(D.supuestos[p] || "")}">${esc(p)}</span>`).join("")]),
+    ["Total", "", "", "", h(sel.reduce((s, l) => s + l.horas, 0)), "", num(sumar(sel, l => l.coste), 2), "", ""]);
+  document.getElementById("lineas-contador").textContent = sel.length + " de " + ls.length + " líneas";
+}
+
+function pintarAvisos(ls) {
+  const ao = document.getElementById("avisos-origen");
+  if (!D.avisos_origen.length) ao.innerHTML = `<div class="vacio">Sin avisos: todos los subtotales del origen cuadran con sus filas de detalle.</div>`;
+  else {
+    ao.innerHTML = `<table id="tabla-avisos-origen"></table>`;
+    tabla("tabla-avisos-origen", [{t:"Bloque"},{t:"Tipo"},{t:"Celda",cls:"celda"},{t:"Suma del detalle",n:1},{t:"Valor en el Excel",n:1}],
+      D.avisos_origen.map(a => [a.bloque, a.tipo, a.celda, h(a.esperado), h(a.encontrado)]));
+  }
+  const cods = Object.keys(D.supuestos);
+  tabla("tabla-supuestos", [{t:"Pregunta"},{t:"Supuesto"},{t:"Líneas",n:1},{t:"Horas",n:1},{t:"Importe (€)",n:1}],
+    cods.map(p => { const lsP = ls.filter(l => l.supuestos.includes(p)); return [p, D.supuestos[p], lsP.length, h(lsP.reduce((s, l) => s + l.horas, 0)), num(sumar(lsP, l => l.coste), 2)]; }));
+}
+
+function pintarTodo() {
+  const ls = lineasActuales();
+  pintarResumen(ls); pintarPersonal(ls); pintarLineas(ls); pintarAvisos(ls);
+}
+
+// ---------- CSV ----------
+function csv(id) {
+  const t = document.getElementById(id);
+  const filas = [...t.querySelectorAll("tr")].map(tr => [...tr.children].map(td => {
+    const inp = td.querySelector("input"); const v = inp ? inp.value : td.textContent;
+    return '"' + v.replace(/"/g, '""') + '"';
+  }).join(";"));
+  const blob = new Blob(["\ufeff" + filas.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `mexelia-${id}-v${D.version}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ---------- Eventos ----------
+function mostrar(panel) {
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.panel === panel)));
+  document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "panel-" + panel);
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => mostrar(b.dataset.panel)));
+document.addEventListener("click", ev => {
+  const t = ev.target;
+  if (t.dataset && t.dataset.csv) csv(t.dataset.csv);
+  if (t.dataset && t.dataset.ver) {
+    document.getElementById("filtro-persona").value = t.dataset.ver;
+    document.getElementById("filtro-anio").value = t.dataset.anio;
+    pintarLineas(lineasActuales()); mostrar("lineas");
+  }
+});
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.dataset && t.dataset.clave) {
+    const e = EDIC[t.dataset.clave] || {};
+    const v = parseFloat(t.value);
+    if (v > 0) e[t.dataset.campo] = v; else delete e[t.dataset.campo];
+    if (Object.keys(e).length) EDIC[t.dataset.clave] = e; else delete EDIC[t.dataset.clave];
+    guardar(); pintarTodo();
+  } else if (t.id && t.id.startsWith("filtro-")) pintarLineas(lineasActuales());
+});
+document.getElementById("restablecer").addEventListener("click", () => { EDIC = {}; guardar(); pintarTodo(); });
+
+pintarCabecera();
+opciones(document.getElementById("filtro-persona"), D.personas.map(p => p.id));
+opciones(document.getElementById("filtro-anio"), D.anualidades.map(String));
+opciones(document.getElementById("filtro-pt"), Object.keys(D.titulos_pt), Object.keys(D.titulos_pt).map(p => "PT" + p));
+document.getElementById("gastos-mensaje").textContent =
+  "No hay gasto externo en esta versión: " + D.gasto_externo.motivo + ". Cuando llegue el extracto se aplicarán las reglas RC-01 a RC-05.";
+pintarTodo();
+</script>
+</body>
+</html>

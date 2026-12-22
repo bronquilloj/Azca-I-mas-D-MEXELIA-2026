@@ -35,7 +35,7 @@ ANUALIDADES_POR_DEFECTO = (2025, 2026)
 AVISO_ESTIMACION = "ESTIMACIÓN: horas pendientes de contraste con partes reales"  # RP-05
 
 SUPUESTO_HORAS = ("P-01", "Horas estimadas, sin contrastar con partes reales")
-SUPUESTO_COSTE = ("P-04", f"Coste/hora provisional de {COSTE_HORA_PROVISIONAL:.2f} €/h (media presupuestada)")
+SUPUESTO_COSTE = ("P-04", f"Coste/hora provisional de {COSTE_HORA_PROVISIONAL:.2f} €/h (media presupuestada)".replace(".", ",", 1))
 SUPUESTO_CONVENIO = ("P-05", "Horas anuales de convenio sin confirmar")
 
 

@@ -6,10 +6,10 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
 
 ## Estado actual y cómo seguir
 
-- **Paso del plan:** 3, carga y cálculos.
-  - Personal hecho: `src/carga.py` y `src/calculos.py`, con 47 tests en verde.
-  - El gasto externo espera al diario (P-06).
-  - Bernardo dio por buenos los totales del paso 1 el 22-dic-2026.
+- **Paso del plan:** 4, prototipo y Excel de revisión.
+  - Hechos los generadores (`src/datos.py`, `src/generar_html.py` con `src/plantilla.html`, `src/exportar_excel.py`) y `src/publicar_version.py`, con 61 tests en verde.
+  - **La v0.1 no se ha publicado.**
+  - El paso 3 tiene hecho el personal; el gasto externo espera al diario (P-06).
 - **Versión vigente de los artefactos:** ninguna todavía.
 - **Datos:** solo `data/raw/imputacion_personal.xlsx`, con horas **estimadas**. Totales en `docs/05-totales-control-preliminares.md`: 2.595 h (545 h en 2025 y 2.050 h en 2026); 68.352,30 € a 26,34 €/h (14.355,30 € en 2025 y 53.997,00 € en 2026).
 - **Pendiente de Bernardo:**
@@ -19,14 +19,13 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
   - decidir si se añade una P-12 sobre el consorcio («TOTAL SOCIO», `docs/01` lo deja por confirmar).
 - **Pendiente de contabilidad:** P-01 a P-11, todas abiertas y **sin enviar**. Las que bloquean son P-01 (horas reales), P-02 (período), P-03 (presupuesto), P-04 (coste por persona) y P-06 (diario).
 - **Cómo repetir lo último:**
-  - `pytest`: 47 tests; los que usan el Excel real se omiten si no está `data/raw/`;
+  - `pytest`: 61 tests. Los que usan el Excel real se omiten si no está `data/raw/`; los que ejecutan el HTML, sin Node; y los que recalculan el Excel, sin Excel ni LibreOffice;
   - `python -m src.carga`: 13 bloques, 470 celdas con horas, 2.595 h y 0 avisos;
   - `python -m src.calculos`: 470 líneas, 14.355,30 € en 2025 y 53.997,00 € en 2026, 68.352,30 € en total; todo depende de P-01, P-04 y P-05.
-- **Siguiente paso técnico:** paso 4 del plan, el prototipo HTML y el Excel de revisión (`references/artefactos.md` del skill) y `src/publicar_version.py`, copiado de la plantilla del skill.
-  - Solo con personal: sin diario no hay pestaña de gastos externos con datos, y debe decirlo.
-  - Aviso de ESTIMACIÓN visible.
-  - Coste anual editable por persona, que alimenta `CosteAcreditado`.
-  - Después, el validador independiente (`validacion/`) y la v0.1.
+- **Siguiente paso técnico:** propuesto a Bernardo y pendiente de su respuesta.
+  - Construir primero el validador independiente (`validacion/validar.py` y su ejecutor de HTML con Node), que no importe nada de `src/` y tenga sus tests de fallos sembrados (`references/validador.md`).
+  - Después, publicar la v0.1 (`python -m src.publicar_version 0.1 "…"`), recalcularla, validarla y escribir `docs/09-validacion-v0.1.md`.
+  - Así la v0.1 no queda registrada sin validar.
 
 ## Entradas
 
@@ -138,3 +137,38 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
   - las RC siguen propuestas;
   - se ajusta la nota de cabecera.
 - Con D-007 aceptada sigue pendiente conseguir un Excel de origen sin el nombre de «Control presupuestario»!A20.
+
+### 2026-12-22 13:38 · Generadores del prototipo HTML y del Excel de revisión
+- Bernardo aprobó («Adelante») construir el prototipo y el Excel de revisión.
+- Archivos (arquitectura de `references/artefactos.md`):
+  - `src/datos.py`: datos comunes, construidos una vez desde `calculos.py`. Solo llevan bloque, iniciales, titulación y cargo de la hoja de imputación; nada de «Control presupuestario» (D-007).
+  - `src/preguntas.py`: lee los estados de `docs/08`, en lugar de copiarlos a mano.
+  - `src/plantilla.html` y `src/generar_html.py`, el prototipo: un archivo sin dependencias externas, con los datos en JSON y `</` escapado. Lleva:
+    - aviso de ESTIMACIÓN y supuestos vigentes;
+    - tarjetas y cuadre con Python;
+    - tablas por año, PT, tarea y pregunta (importe dependiente);
+    - personal con coste anual y horas de convenio editables por persona y año (RP-02, guardados en `localStorage`);
+    - líneas con su celda de origen y filtros;
+    - gastos externos vacíos hasta P-06;
+    - avisos del origen;
+    - CSV de cada tabla.
+  - `src/exportar_excel.py`, el Excel con fórmulas vivas:
+    - Léeme y Parámetros, con el coste/hora provisional editable;
+    - Personas: coste anual y horas de convenio editables, coste/hora con `IF` a Parámetros y horas y coste con `SUMIFS`;
+    - Horas: una fila por celda de origen, `INDEX/MATCH` y `ROUND(horas×coste/hora;2)`;
+    - Resumen: año, PT, gasto externo, total, comprobación con Python e importe por pregunta;
+    - Gastos, Avisos y Preguntas.
+  - `src/publicar_version.py`, adaptado de la plantilla del skill. No sobrescribe una versión existente y rechaza versiones o notas que rompan el registro.
+- Prueba con el Excel real, en el scratchpad, sin publicar:
+  - Excel recalculado con `recalcular_excel.py`: 1.058 fórmulas sin errores, total 68.352,30 € y «Cuadra»;
+  - HTML ejecutado con Node: tarjetas de 68.352,30 € y «cuadra con el cálculo en Python»;
+  - captura con Chrome headless revisada.
+  - Al revisarla se corrigió el texto del supuesto de P-04 («26,34» con coma decimal), y el HTML se escribe con saltos `\n`.
+- Tests: `tests/test_artefactos.py` y `tests/pintar_html.js`, 14 nuevos (61 en total, en verde, ninguno omitido). Cubren:
+  - los datos comunes, sin texto de hojas auxiliares;
+  - los ids estables y la ausencia de dependencias externas;
+  - el escape de `</script>`;
+  - el HTML pintado: totales, coste editado y descuadre detectado;
+  - las hojas y fórmulas del Excel, y el Excel recalculado igual que Python;
+  - que `publicar` no sobrescribe.
+- La v0.1 no se ha publicado: se propone construir antes el validador independiente.
