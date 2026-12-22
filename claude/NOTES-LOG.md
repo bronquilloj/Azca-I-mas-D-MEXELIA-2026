@@ -13,7 +13,7 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
 - **Versión vigente de los artefactos:** ninguna todavía.
 - **Datos:** solo `data/raw/imputacion_personal.xlsx`, con horas **estimadas**. Totales en `docs/05-totales-control-preliminares.md`: 2.595 h (545 h en 2025 y 2.050 h en 2026); 68.352,30 € a 26,34 €/h (14.355,30 € en 2025 y 53.997,00 € en 2026).
 - **Pendiente de Bernardo:**
-  - aceptar o descartar D-002 a D-008 (D-008: redondeo por línea);
+  - aceptar o descartar D-008 (redondeo por línea);
   - aprobar la redacción revisada de P-01 a P-11 y confirmar cuándo se envían (hasta entonces siguen «abiertas»);
   - conseguir un Excel de origen sin el nombre de «Control presupuestario»!A20;
   - decidir si se añade una P-12 sobre el consorcio («TOTAL SOCIO», `docs/01` lo deja por confirmar).
@@ -128,3 +128,13 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
   - D-009, aceptada por Bernardo: anualidad como parámetro, 2025 y 2026 por separado (RP-07).
 - `docs/06`: RP-06 y RP-07, y nota de qué reglas están implementadas.
 - Plan: paso 3 con el personal hecho; el gasto externo espera a P-06.
+
+### 2026-12-22 13:30 · D-002 a D-007 aceptadas
+- La sesión de BIOREVIVAL comunicó que Bernardo había aprobado allí D-002 a D-007 a las 13:25. No se aplicó hasta que Bernardo lo confirmó en esta sesión («Confirmado»).
+- `docs/decisiones.md`: D-002 a D-007 pasan a «aceptada (22-dic-2026)». D-008 sigue propuesta.
+- `docs/06`:
+  - RP-01, RP-02, RP-04, RP-05 y RP-07 pasan a «Aceptada»;
+  - RP-06 sigue propuesta (D-008);
+  - las RC siguen propuestas;
+  - se ajusta la nota de cabecera.
+- Con D-007 aceptada sigue pendiente conseguir un Excel de origen sin el nombre de «Control presupuestario»!A20.
