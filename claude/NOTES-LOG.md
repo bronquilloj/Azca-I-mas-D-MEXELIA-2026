@@ -98,7 +98,7 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
   - plan: paso 1 ✓ y paso 3 ✱.
 - No se han cambiado decisiones ni preguntas: D-002 a D-007 siguen propuestas y P-01 a P-11, abiertas y sin enviar.
 
-### 2026-12-22 13:30 · Cálculo del coste de personal
+### 2026-12-22 13:28 · Cálculo del coste de personal
 - Bernardo aprobó («Adelante») hacer los cálculos con 2025 y 2026 por separado mientras P-02 siga abierta.
 - `src/calculos.py` (`calcular()`):
   - una línea de coste por cada registro de horas, con persona (bloque e iniciales), PT, tarea, mes, horas, coste/hora, coste y celda de origen;
