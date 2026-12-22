@@ -6,26 +6,27 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
 
 ## Estado actual y cómo seguir
 
-- **Paso del plan:** 4, prototipo y Excel de revisión.
-  - Hechos los generadores (`src/datos.py`, `src/generar_html.py` con `src/plantilla.html`, `src/exportar_excel.py`) y `src/publicar_version.py`, con 61 tests en verde.
-  - **La v0.1 no se ha publicado.**
-  - El paso 3 tiene hecho el personal; el gasto externo espera al diario (P-06).
-- **Versión vigente de los artefactos:** ninguna todavía.
+- **Paso del plan:** 5, validación.
+  - El validador independiente está hecho y la v0.1 validada con 0 fallos (`docs/09-validacion-v0.1.md`).
+  - Faltan las respuestas de contabilidad.
+  - Pasos 0, 1 y 4 hechos. El paso 3 tiene hecho el personal; el gasto externo espera al diario (P-06).
+- **Versión vigente de los artefactos:** **v0.1** (`artifacts/v0.1/`, commit `38526c7`). Coste de personal de 68.352,30 € (14.355,30 € en 2025 y 53.997,00 € en 2026) y gasto externo de 0. Es una ESTIMACIÓN con coste provisional: no es una justificación. No se ha entregado a contabilidad.
 - **Datos:** solo `data/raw/imputacion_personal.xlsx`, con horas **estimadas**. Totales en `docs/05-totales-control-preliminares.md`: 2.595 h (545 h en 2025 y 2.050 h en 2026); 68.352,30 € a 26,34 €/h (14.355,30 € en 2025 y 53.997,00 € en 2026).
 - **Pendiente de Bernardo:**
+  - revisar la v0.1 y decidir si se envía a contabilidad, sola o junto con las preguntas;
   - aceptar o descartar D-008 (redondeo por línea);
   - aprobar la redacción revisada de P-01 a P-11 y confirmar cuándo se envían (hasta entonces siguen «abiertas»);
   - conseguir un Excel de origen sin el nombre de «Control presupuestario»!A20;
   - decidir si se añade una P-12 sobre el consorcio («TOTAL SOCIO», `docs/01` lo deja por confirmar).
 - **Pendiente de contabilidad:** P-01 a P-11, todas abiertas y **sin enviar**. Las que bloquean son P-01 (horas reales), P-02 (período), P-03 (presupuesto), P-04 (coste por persona) y P-06 (diario).
 - **Cómo repetir lo último:**
-  - `pytest`: 61 tests. Los que usan el Excel real se omiten si no está `data/raw/`; los que ejecutan el HTML, sin Node; y los que recalculan el Excel, sin Excel ni LibreOffice;
-  - `python -m src.carga`: 13 bloques, 470 celdas con horas, 2.595 h y 0 avisos;
-  - `python -m src.calculos`: 470 líneas, 14.355,30 € en 2025 y 53.997,00 € en 2026, 68.352,30 € en total; todo depende de P-01, P-04 y P-05.
-- **Siguiente paso técnico:** propuesto a Bernardo y pendiente de su respuesta.
-  - Construir primero el validador independiente (`validacion/validar.py` y su ejecutor de HTML con Node), que no importe nada de `src/` y tenga sus tests de fallos sembrados (`references/validador.md`).
-  - Después, publicar la v0.1 (`python -m src.publicar_version 0.1 "…"`), recalcularla, validarla y escribir `docs/09-validacion-v0.1.md`.
-  - Así la v0.1 no queda registrada sin validar.
+  - `pytest`: 84 tests, uno de ellos por cada versión publicada. Los que usan el Excel real se omiten si no está `data/raw/`; los que ejecutan el HTML, sin Node; y los que recalculan el Excel, sin Excel ni LibreOffice;
+  - `python -m validacion.validar --version 0.1 --informe`: 0 fallos, 0 avisos y 18 OK. Conserva las conclusiones escritas a mano;
+  - una versión nueva: commit → `python -m src.publicar_version <v> "<notas>"` → `python .claude/skills/justificacion-id/scripts/recalcular_excel.py artifacts/v<v>/<libro>.xlsx` → validar con `--informe` → conclusiones → plan, bitácora y commit.
+- **Siguiente paso:** depende de Bernardo.
+  - Lo más útil es enviar las preguntas: preparar el correo (`docs/AA.MM.DD-preguntas.md`, un punto por pregunta, sin jerga del repositorio) con la v0.1 adjunta, si Bernardo quiere.
+  - Las respuestas a P-01, P-02, P-04, P-05 y P-06 son las que pueden cambiar las cifras.
+  - El gasto externo (carga del diario, reglas RC) espera a P-06.
 
 ## Entradas
 
@@ -172,3 +173,33 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
   - las hojas y fórmulas del Excel, y el Excel recalculado igual que Python;
   - que `publicar` no sobrescribe.
 - La v0.1 no se ha publicado: se propone construir antes el validador independiente.
+
+### 2026-12-22 13:46 · Validador independiente y v0.1
+- Bernardo aprobó («Adelante») construir el validador y, después, publicar y validar la v0.1.
+- `validacion/validar.py` y `validacion/ejecutar_html.js` (`references/validador.md`):
+  - no importa nada de `src/`: relee el origen con su propia lógica de etiquetas y reescribe las reglas de `docs/06` y los totales de `docs/05`;
+  - compara los datos embebidos en el HTML, lo que pinta su JavaScript (ejecutado con Node y un DOM mínimo propio) y el Excel recalculado.
+  - 18 comprobaciones:
+    - integridad (I-01 a I-05);
+    - cálculos (C-01 a C-07, incluidas las fórmulas sin valor y los rangos hasta la última fila);
+    - trazabilidad (T-01 y T-02: celda, mes y tarea de cada línea);
+    - requisitos (O-01 a O-04: aviso de estimación, supuestos por línea, estados de `docs/08`, versión y hojas).
+  - No abre «Control presupuestario» (D-007). La comprobación de la celda A20 es indirecta: los datos de persona deben ser exactamente los de la hoja de imputación.
+- `tests/test_validacion.py`: 0 fallos en cada versión publicada, y 21 fallos sembrados que el validador detecta cada uno con su comprobación:
+  - 13 en los datos del HTML;
+  - JavaScript roto y una cifra mal pintada;
+  - Excel sin recalcular, horas alteradas, fórmula sustituida, parámetro cambiado y rango corto;
+  - un descuadre del origen da AVISO y no FALLO.
+- Commit del código (`38526c7`) antes de publicar.
+- Después:
+  - `python -m src.publicar_version 0.1 "…"`;
+  - `recalcular_excel.py` con Excel: 1.058 fórmulas, 0 sin valor;
+  - `python -m validacion.validar --version 0.1 --informe`: **0 fallos, 0 avisos y 18 OK**.
+- Resultado de la v0.1: 470 líneas, 2.595 h, 68.352,30 € (14.355,30 € en 2025 y 53.997,00 € en 2026) y gasto externo de 0. Registrada en `artifacts/README.md` con el commit `38526c7`.
+- `docs/09-validacion-v0.1.md`: conclusiones escritas. Es una estimación con todo el importe dependiente de P-01, P-04 y P-05; el período está por confirmar (P-02) y D-008 sigue propuesta.
+- Paso 7 del procedimiento, datos que viajan:
+  - de cada persona solo viajan bloque, iniciales, titulación y cargo;
+  - «Control presupuestario» solo aparece como nombre de hoja en el tema de P-08;
+  - no sustituye a ninguna versión anterior.
+- Pytest: 84 tests en verde.
+- Plan: paso 4 ✓ y paso 5 ✱. La v0.1 **no se ha enviado** a contabilidad.

@@ -8,8 +8,8 @@ Estado: ○ pendiente · ✱ en curso · ✓ hecho.
 | 1 | Comprobar los totales de control del Excel (horas por persona, PT, tarea y anualidad) y que Bernardo los cuadre | ✓ recalculados, coinciden y Bernardo los dio por buenos (22-dic-2026) | `docs/05-totales-control-preliminares.md` → `docs/05-totales-control-<anualidad>.md` |
 | 2 | Enviar las preguntas a contabilidad (P-01 a P-11) y recibir el diario y los costes reales | ○ | Correo en `docs/`, respuestas en `docs/08` |
 | 3 | Carga y cálculos: horas por tarea con celda de origen, coste por persona y, si hay diario, gasto externo | ✱ personal hecho (`src/carga.py`, `src/calculos.py`); el gasto externo espera al diario (P-06) | `src/carga.py`, `src/calculos.py`, tests |
-| 4 | Prototipo HTML y Excel de revisión; publicar la v0.1 | ✱ generadores y `publicar_version` hechos; la v0.1 no se ha publicado todavía | `src/generar_html.py`, `src/exportar_excel.py`, `src/publicar_version.py`, `artifacts/v0.1/` |
-| 5 | Validación: validador independiente y respuestas de contabilidad | ○ | `validacion/`, `docs/09-validacion-v<v>.md` |
+| 4 | Prototipo HTML y Excel de revisión; publicar la v0.1 | ✓ v0.1 publicada (22-dic-2026) | `src/generar_html.py`, `src/exportar_excel.py`, `src/publicar_version.py`, `artifacts/v0.1/` |
+| 5 | Validación: validador independiente y respuestas de contabilidad | ✱ validador hecho; v0.1 validada (0 fallos, `docs/09-validacion-v0.1.md`); faltan las respuestas de contabilidad | `validacion/`, `docs/09-validacion-v<v>.md` |
 
 **Condiciones de paso:**
 
