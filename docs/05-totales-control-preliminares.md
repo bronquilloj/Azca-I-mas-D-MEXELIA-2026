@@ -3,7 +3,7 @@
 Calculados el 22-dic-2026 durante el traspaso, leyendo la hoja «Imputación de personal» de `anom-MEXELIA_Imputacion_Formato_Plantilla.xlsx` con `openpyxl` (`data_only=True`). Todavía no hay código en `src/`.
 
 > **Recálculo independiente (22-dic-2026, 13:17):** se han vuelto a calcular todas las cifras de este documento desde el Excel, con un script nuevo que suma las filas de tarea mes a mes y que no se ha versionado. **Coinciden todas**, sin ninguna diferencia: personas, PT, tareas, meses, coste a 26,34 €/h, los cuadres internos, Resumen y la tabla AT–AY de la hoja de imputación. También se confirma el aviso P-08. Se ha corregido la descripción de la estructura de bloques en `docs/04`, pero no cambia ninguna cifra.
-> **Estado:** pendientes de que Bernardo los cuadre (procedimiento 2 del skill).
+> **Estado:** **dados por buenos por Bernardo el 22-dic-2026.** `tests/test_carga_totales_control.py` comprueba que `src/carga.py` los reproduce. Si cambia el Excel de origen, hay que volver a comprobarlos.
 > **Las horas son estimadas** (P-01). El coste usa 26,34 €/h, la media presupuestada (supuesto, P-04).
 > Cuando se confirme la anualidad (P-02), este documento pasa a llamarse `05-totales-control-<anualidad>.md`.
 

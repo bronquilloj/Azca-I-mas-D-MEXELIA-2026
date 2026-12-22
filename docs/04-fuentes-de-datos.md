@@ -47,6 +47,18 @@ El bloque T13 está truncado: termina en la tarea 5.5 (fila 445), sin las dos fi
 
 **Cómo leerla:** localiza las filas por la etiqueta de la columna F, no por desplazamientos fijos (ver `claude/LECCIONES-BIOREVIVAL.md`). En las columnas de meses hay texto (`M1`…) en la cabecera y fechas en `horas programadas`: la carga debe rechazar todo valor que no sea numérico en una fila de tarea, y no tratar esas filas como horas. Imputa solo las filas de tarea, mes a mes, conservando la celda de origen (`'Imputación de personal'!O10`). Las filas de PT y de TOTAL solo sirven para cuadrar.
 
+**Implementado en `src/carga.py`** (`cargar_imputacion()`). Devuelve un registro por cada celda de tarea con horas (470 en el Excel actual), con su celda de origen, y los descuadres de subtotales como avisos del origen (0 en el Excel actual). La carga se detiene con `ErrorEstructura` en estos casos:
+
+- falta una etiqueta, un PT o una tarea, o hay una que no se conoce;
+- hay una tarea fuera de su PT;
+- una celda de tarea tiene texto u horas negativas;
+- una fila con horas no tiene etiqueta;
+- un bloque con horas no tiene iniciales;
+- los meses no son de oct-2025 a jun-2028;
+- una fórmula no tiene valor guardado.
+
+No abre «Control presupuestario».
+
 **Cuadres comprobados el 22-dic-2026** (en el traspaso y, de nuevo, con un recálculo independiente en este repositorio): 0 discrepancias en las siguientes sumas:
 
 - meses → años, en cada fila de TOTAL, PT y tarea;

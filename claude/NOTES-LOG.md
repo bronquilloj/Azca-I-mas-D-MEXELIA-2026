@@ -6,18 +6,24 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
 
 ## Estado actual y cómo seguir
 
-- **Paso del plan:** 1, totales de control. Se han recalculado de forma independiente y coinciden con los del traspaso. Falta el visto bueno de Bernardo.
+- **Paso del plan:** 3, carga y cálculos. La carga de horas está hecha (`src/carga.py`, 29 tests en verde) y faltan los cálculos (`src/calculos.py`). Bernardo dio por buenos los totales del paso 1 el 22-dic-2026.
 - **Versión vigente de los artefactos:** ninguna todavía.
 - **Datos:** solo `data/raw/imputacion_personal.xlsx`, con horas **estimadas**. Totales en `docs/05-totales-control-preliminares.md`: 2.595 h (545 h en 2025 y 2.050 h en 2026); 68.352,30 € a 26,34 €/h (14.355,30 € en 2025 y 53.997,00 € en 2026).
 - **Pendiente de Bernardo:**
-  - dar por buenos los totales de `docs/05`;
   - aceptar o descartar D-002 a D-007;
   - aprobar la redacción revisada de P-01 a P-11 y confirmar cuándo se envían (hasta entonces siguen «abiertas»);
   - conseguir un Excel de origen sin el nombre de «Control presupuestario»!A20;
   - decidir si se añade una P-12 sobre el consorcio («TOTAL SOCIO», `docs/01` lo deja por confirmar).
 - **Pendiente de contabilidad:** P-01 a P-11, todas abiertas y **sin enviar**. Las que bloquean son P-01 (horas reales), P-02 (período), P-03 (presupuesto), P-04 (coste por persona) y P-06 (diario).
-- **Cómo repetir lo último:** el recálculo se hizo con un script fuera del repositorio. Se puede repetir leyendo con `openpyxl` (`data_only=True`) las filas de tarea `n.m ·` de cada bloque T-nn y sumándolas mes a mes. Las cifras esperadas son las de `docs/05`.
-- **Siguiente paso técnico:** cuando Bernardo dé el visto bueno, construir la carga por etiquetas de la hoja «Imputación de personal» (`src/carga.py`) con sus tests. Hay que tener en cuenta la estructura corregida en `docs/04`: cabecera por bloque, dos filas finales sin horas y el T13 truncado. Los tests deben reproducir los totales de `docs/05`.
+- **Cómo repetir lo último:**
+  - `pytest`: 17 tests usan libros sintéticos y 12 usan el Excel real, que se omiten si no está `data/raw/`;
+  - `python -m src.carga` da un resumen: 13 bloques, 470 celdas con horas, 2.595 h y 0 avisos.
+- **Siguiente paso técnico:** `src/calculos.py`.
+  - Una línea de coste por cada registro de horas: horas × coste/hora provisional de 26,34 €/h, como constante con nombre y supuesto (RP-02, D-005, P-04), conservando la celda de origen.
+  - Un resumen por persona, PT y año.
+  - El filtro por anualidad, que es un parámetro hasta P-02.
+  - El aviso de ESTIMACIÓN (RP-05, D-004).
+  - Antes de empezar, conviene que Bernardo confirme si los cálculos cubren 2025 y 2026 por separado mientras P-02 siga abierta.
 
 ## Entradas
 
@@ -67,3 +73,24 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
   - P-10: se quita la referencia interna «P-06».
 - Plan: paso 0 ✓ y paso 1 ✱, a la espera del visto bueno de Bernardo.
 - Primer commit del repositorio.
+
+### 2026-12-22 13:24 · Carga de la hoja «Imputación de personal»
+- Bernardo dio por buenos los totales de `docs/05` («Adelante») y pidió construir la carga.
+- `src/carga.py` (`cargar_imputacion()`):
+  - localiza bloques, columnas, PT y tareas por su etiqueta, sin desplazamientos fijos;
+  - devuelve personas, identificadas por bloque e iniciales (RP-04);
+  - devuelve un registro por cada celda de tarea con horas, con su celda de origen (RP-01);
+  - devuelve los descuadres de subtotales como avisos del origen, sin corregirlos;
+  - con una estructura inesperada se detiene con `ErrorEstructura`, en lugar de devolver cifras;
+  - no abre «Control presupuestario» (D-007).
+- Comprobación previa: las horas de las tareas están escritas a mano y las filas de PT, TOTAL, años y G son fórmulas con valor guardado. La carga se detiene si una fórmula no tiene valor, porque un libro sin recalcular daría 0 h sin avisar.
+- Resultado con el Excel real: 13 bloques, 470 celdas con horas, 2.595 h y 0 avisos.
+- Tests: `pytest`, 29 en verde.
+  - `tests/test_carga_estructura.py` (17) usa libros sintéticos de `tests/conftest.py`: origen de cada registro, avisos de descuadre y cada caso de error.
+  - `tests/test_carga_totales_control.py` (12) reproduce todas las tablas de `docs/05` y comprueba que cada registro apunta a una celda con esas horas.
+- Al escribir los tests apareció un caso no cubierto: una fila con horas que pierde su etiqueta se habría saltado sin avisar. Ahora detiene la carga.
+- Docs:
+  - `docs/05`, dados por buenos;
+  - `docs/04`, nota de la implementación;
+  - plan: paso 1 ✓ y paso 3 ✱.
+- No se han cambiado decisiones ni preguntas: D-002 a D-007 siguen propuestas y P-01 a P-11, abiertas y sin enviar.
