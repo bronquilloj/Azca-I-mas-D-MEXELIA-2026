@@ -13,6 +13,10 @@ Reglas que aplica el prototipo para decidir qué se imputa y cómo. Cada regla r
 | RP-03 | Coste imputado = horas × coste/hora, trazable hasta la celda de horas de origen. | Guía CDTI |
 | RP-04 | Cada persona se identifica por su **bloque (T-nn) más sus iniciales**. | Propuesta · D-006 |
 | RP-05 | Mientras las horas sean estimadas, todo artefacto muestra el aviso «ESTIMACIÓN: horas pendientes de contraste con partes reales». | Propuesta · D-004 · P-01 |
+| RP-06 | El coste de cada línea se redondea a céntimos, mitad hacia arriba (como `ROUND` de Excel). Los totales suman líneas ya redondeadas y el coste/hora no se redondea. | Propuesta · D-008 |
+| RP-07 | Se calcula por anualidad, como parámetro: hoy 2025 y 2026 por separado. Las horas que quedan fuera de las anualidades elegidas se informan. | Bernardo, 22-dic-2026 · D-009 · P-02 |
+
+RP-01 a RP-07 están implementadas en `src/carga.py` (RP-01, RP-04) y `src/calculos.py` (las demás). Cada línea de coste lleva como supuestos las preguntas de las que depende: P-01 (horas), P-04 (coste) y P-05 (convenio). Los supuestos de coste y de convenio desaparecen cuando se da el coste acreditado de la persona y el año (`CosteAcreditado`).
 
 ## Gastos externos (diario)
 

@@ -6,24 +6,27 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
 
 ## Estado actual y cómo seguir
 
-- **Paso del plan:** 3, carga y cálculos. La carga de horas está hecha (`src/carga.py`, 29 tests en verde) y faltan los cálculos (`src/calculos.py`). Bernardo dio por buenos los totales del paso 1 el 22-dic-2026.
+- **Paso del plan:** 3, carga y cálculos.
+  - Personal hecho: `src/carga.py` y `src/calculos.py`, con 47 tests en verde.
+  - El gasto externo espera al diario (P-06).
+  - Bernardo dio por buenos los totales del paso 1 el 22-dic-2026.
 - **Versión vigente de los artefactos:** ninguna todavía.
 - **Datos:** solo `data/raw/imputacion_personal.xlsx`, con horas **estimadas**. Totales en `docs/05-totales-control-preliminares.md`: 2.595 h (545 h en 2025 y 2.050 h en 2026); 68.352,30 € a 26,34 €/h (14.355,30 € en 2025 y 53.997,00 € en 2026).
 - **Pendiente de Bernardo:**
-  - aceptar o descartar D-002 a D-007;
+  - aceptar o descartar D-002 a D-008 (D-008: redondeo por línea);
   - aprobar la redacción revisada de P-01 a P-11 y confirmar cuándo se envían (hasta entonces siguen «abiertas»);
   - conseguir un Excel de origen sin el nombre de «Control presupuestario»!A20;
   - decidir si se añade una P-12 sobre el consorcio («TOTAL SOCIO», `docs/01` lo deja por confirmar).
 - **Pendiente de contabilidad:** P-01 a P-11, todas abiertas y **sin enviar**. Las que bloquean son P-01 (horas reales), P-02 (período), P-03 (presupuesto), P-04 (coste por persona) y P-06 (diario).
 - **Cómo repetir lo último:**
-  - `pytest`: 17 tests usan libros sintéticos y 12 usan el Excel real, que se omiten si no está `data/raw/`;
-  - `python -m src.carga` da un resumen: 13 bloques, 470 celdas con horas, 2.595 h y 0 avisos.
-- **Siguiente paso técnico:** `src/calculos.py`.
-  - Una línea de coste por cada registro de horas: horas × coste/hora provisional de 26,34 €/h, como constante con nombre y supuesto (RP-02, D-005, P-04), conservando la celda de origen.
-  - Un resumen por persona, PT y año.
-  - El filtro por anualidad, que es un parámetro hasta P-02.
-  - El aviso de ESTIMACIÓN (RP-05, D-004).
-  - Antes de empezar, conviene que Bernardo confirme si los cálculos cubren 2025 y 2026 por separado mientras P-02 siga abierta.
+  - `pytest`: 47 tests; los que usan el Excel real se omiten si no está `data/raw/`;
+  - `python -m src.carga`: 13 bloques, 470 celdas con horas, 2.595 h y 0 avisos;
+  - `python -m src.calculos`: 470 líneas, 14.355,30 € en 2025 y 53.997,00 € en 2026, 68.352,30 € en total; todo depende de P-01, P-04 y P-05.
+- **Siguiente paso técnico:** paso 4 del plan, el prototipo HTML y el Excel de revisión (`references/artefactos.md` del skill) y `src/publicar_version.py`, copiado de la plantilla del skill.
+  - Solo con personal: sin diario no hay pestaña de gastos externos con datos, y debe decirlo.
+  - Aviso de ESTIMACIÓN visible.
+  - Coste anual editable por persona, que alimenta `CosteAcreditado`.
+  - Después, el validador independiente (`validacion/`) y la v0.1.
 
 ## Entradas
 
@@ -94,3 +97,34 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
   - `docs/04`, nota de la implementación;
   - plan: paso 1 ✓ y paso 3 ✱.
 - No se han cambiado decisiones ni preguntas: D-002 a D-007 siguen propuestas y P-01 a P-11, abiertas y sin enviar.
+
+### 2026-12-22 13:30 · Cálculo del coste de personal
+- Bernardo aprobó («Adelante») hacer los cálculos con 2025 y 2026 por separado mientras P-02 siga abierta.
+- `src/calculos.py` (`calcular()`):
+  - una línea de coste por cada registro de horas, con persona (bloque e iniciales), PT, tarea, mes, horas, coste/hora, coste y celda de origen;
+  - avisos de tipo «supuesto» por línea: P-01 (horas estimadas), P-04 (coste provisional) y P-05 (convenio);
+  - un resumen por año, persona, PT, tarea y mes, y el importe que depende de cada pregunta;
+  - las horas fuera de las anualidades se informan;
+  - lista de las personas sin horas;
+  - los avisos del origen pasan tal cual;
+  - aviso de ESTIMACIÓN (RP-05).
+  - Coste/hora: 26,34 €/h provisional (`COSTE_HORA_PROVISIONAL`, D-005). Con `CosteAcreditado(coste_anual, horas_convenio)` por bloque y año se aplica RP-02 y se quitan los supuestos P-04 y P-05.
+- Resultado con el Excel real:
+  - 470 líneas;
+  - 2025: 545 h y 14.355,30 €; 2026: 2.050 h y 53.997,00 €; total 68.352,30 €;
+  - el coste por persona y por PT coincide con `docs/05`;
+  - los 68.352,30 € dependen de P-01, P-04 y P-05;
+  - sin horas: T11 · JG, T12 y T13.
+- Tests: `tests/test_calculos.py`, 18 nuevos (47 en total, en verde). Cubren:
+  - el origen de cada línea y sus supuestos;
+  - las anualidades por separado, que suman lo mismo que juntas;
+  - el coste acreditado;
+  - el cuadre de cada resumen con las líneas;
+  - el redondeo como Excel (0,5 h × 26,35 = 13,18);
+  - los parámetros no válidos;
+  - los importes de `docs/05` con el Excel real.
+- Decisiones:
+  - D-008, propuesta: redondeo por línea, mitad hacia arriba, sin redondear el coste/hora (RP-06);
+  - D-009, aceptada por Bernardo: anualidad como parámetro, 2025 y 2026 por separado (RP-07).
+- `docs/06`: RP-06 y RP-07, y nota de qué reglas están implementadas.
+- Plan: paso 3 con el personal hecho; el gasto externo espera a P-06.
