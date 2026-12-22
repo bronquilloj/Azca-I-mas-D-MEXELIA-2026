@@ -1,0 +1,4 @@
+pandas>=2.2
+openpyxl>=3.1   # lectura del .xlsx de imputación de personal
+pytest>=8
+# xlrd>=2.0     # añadir si el diario contable llega en formato .xls antiguo

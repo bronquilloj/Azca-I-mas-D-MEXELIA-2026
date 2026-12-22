@@ -1,0 +1,20 @@
+# 03 · Plan de trabajo
+
+Estado: ○ pendiente · ✱ en curso · ✓ hecho.
+
+| # | Paso | Estado | Salida |
+|---|---|---|---|
+| 0 | Inicializar el repositorio a partir del traspaso de BIOREVIVAL | ✓ | Este repositorio (primer commit, 22-dic-2026) |
+| 1 | Comprobar los totales de control del Excel (horas por persona, PT, tarea y anualidad) y que Bernardo los cuadre | ✱ recalculados y coinciden; falta el visto bueno de Bernardo | `docs/05-totales-control-preliminares.md` → `docs/05-totales-control-<anualidad>.md` |
+| 2 | Enviar las preguntas a contabilidad (P-01 a P-11) y recibir el diario y los costes reales | ○ | Correo en `docs/`, respuestas en `docs/08` |
+| 3 | Carga y cálculos: horas por tarea con celda de origen, coste por persona y, si hay diario, gasto externo | ○ | `src/carga.py`, `src/calculos.py`, tests |
+| 4 | Prototipo HTML y Excel de revisión; publicar la v0.1 | ○ | `src/generar_html.py`, `src/exportar_excel.py`, `src/publicar_version.py`, `artifacts/v0.1/` |
+| 5 | Validación: validador independiente y respuestas de contabilidad | ○ | `validacion/`, `docs/09-validacion-v<v>.md` |
+
+**Condiciones de paso:**
+
+- El paso 3 no empieza sin el visto bueno de Bernardo a los totales del paso 1.
+- No se publica ninguna versión para contabilidad con horas estimadas sin marcarla como estimación (D-004).
+- Si P-01 confirma que hay horas reales en otro archivo, se vuelve al paso 1 con ese archivo.
+
+Las preguntas para contabilidad se gestionan en [08-preguntas-contabilidad.md](08-preguntas-contabilidad.md).

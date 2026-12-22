@@ -1,0 +1,20 @@
+# Datos de origen: se copian desde la carpeta del proyecto, no se versionan (D-001)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Sistema / editores
+.DS_Store
+.vscode/
+.idea/
+~$*
+
+# Resultados de las pruebas del skill
+.claude/skills/*-workspace/

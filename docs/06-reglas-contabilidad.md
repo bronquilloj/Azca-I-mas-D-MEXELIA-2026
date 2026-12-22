@@ -1,0 +1,27 @@
+# 06 · Reglas de contabilización
+
+Reglas que aplica el prototipo para decidir qué se imputa y cómo. Cada regla remite a la decisión o la pregunta que la origina ([decisiones.md](decisiones.md), [08](08-preguntas-contabilidad.md)). Si una regla cambia, se actualiza aquí y en el registro de decisiones.
+
+> Reglas de partida, en estado **propuesta** hasta que Bernardo las confirme. Vienen de BIOREVIVAL, adaptadas a la estructura de MEXELIA.
+
+## Personal
+
+| ID | Regla | Origen |
+|---|---|---|
+| RP-01 | Se imputan las horas de las **filas de tarea** (`n.m · …`) de cada persona y mes de la anualidad, en la hoja «Imputación de personal». Las filas de PT y de `TOTAL MEXELIA` solo se usan para cuadrar. | Propuesta · D-003 |
+| RP-02 | **Coste/hora = coste anual imputable ÷ horas anuales de convenio**, por persona y anualidad. Mientras no se conozcan, se usa **26,34 €/h**, editable por persona y marcado como supuesto. | Propuesta · D-005 · P-04, P-05 |
+| RP-03 | Coste imputado = horas × coste/hora, trazable hasta la celda de horas de origen. | Guía CDTI |
+| RP-04 | Cada persona se identifica por su **bloque (T-nn) más sus iniciales**. | Propuesta · D-006 |
+| RP-05 | Mientras las horas sean estimadas, todo artefacto muestra el aviso «ESTIMACIÓN: horas pendientes de contraste con partes reales». | Propuesta · D-004 · P-01 |
+
+## Gastos externos (diario)
+
+Se aplicarán cuando llegue el extracto del centro de coste (P-06).
+
+| ID | Regla | Origen |
+|---|---|---|
+| RC-01 | Se imputan **solo las cuentas del grupo 6** (empiezan por `6`). | Propuesta |
+| RC-02 | El importe imputable es el **debe − haber** del apunte de grupo 6 (**base imponible**). IVA soportado (472) y retenciones de IRPF (4751) quedan fuera. | Propuesta |
+| RC-03 | Proveedores y acreedores (400/410) y tesorería (572) **no se imputan**; sirven como evidencia (quién emite la factura, pago por banco). | Propuesta |
+| RC-04 | Cada importe imputado lleva **nº de asiento, fila de origen y nº de factura**. Un apunte de grupo 6 sin factura o sin acreedor en su asiento es una **incidencia**. | Guía de contabilidad separada |
+| RC-05 | **% de imputación: 100 % por defecto** (supuesto) hasta que contabilidad indique imputaciones parciales. | Propuesta · P-10 |
