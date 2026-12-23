@@ -16,24 +16,24 @@ Registro de las preguntas que el desarrollo necesita que responda contabilidad. 
 > - P-07 la respondió él mismo;
 > - se añade P-12.
 >
-> Borrador del correo: [26.12.23-preguntas.md](26.12.23-preguntas.md). Lleva un punto por pregunta, numerado con su ID. **No se ha enviado ninguna.**
+> Correo enviado el 23-dic-2026, con la v0.2 adjunta: [26.12.23-preguntas.md](26.12.23-preguntas.md). Lleva un punto por pregunta, numerado con su ID: P-02, P-03, P-04, P-05, P-08 y P-12, que pasan a «enviada».
 
 ## Resumen
 
 | ID | Tema | Prioridad | Estado | Enviada | Respondida |
 |---|---|---|---|---|---|
 | P-01 | ¿Horas reales o estimadas? | alta | aplazada (23-dic-2026) | | |
-| P-02 | Anualidad o período que se justifica | alta | abierta | | |
-| P-03 | Presupuesto aplicable: vigente o modificación | alta | abierta | | |
-| P-04 | Coste real por persona | alta | abierta | | |
-| P-05 | Horas anuales de convenio | media | abierta | | |
+| P-02 | Anualidad o período que se justifica | alta | enviada | 23-dic-2026 | |
+| P-03 | Presupuesto aplicable: vigente o modificación | alta | enviada | 23-dic-2026 | |
+| P-04 | Coste real por persona | alta | enviada | 23-dic-2026 | |
+| P-05 | Horas anuales de convenio | media | enviada | 23-dic-2026 | |
 | P-06 | Extracto del diario y centro de coste | alta | aplazada (23-dic-2026) | | |
 | P-07 | Dos personas con las mismas iniciales | media | cerrada | | 23-dic-2026 (Bernardo) |
-| P-08 | Reparto por persona y PT en «Control presupuestario» | media | abierta | | |
+| P-08 | Reparto por persona y PT en «Control presupuestario» | media | enviada | 23-dic-2026 | |
 | P-09 | Partes de horas firmados | media | aplazada (23-dic-2026) | | |
 | P-10 | % de imputación del gasto externo | media | aplazada (23-dic-2026) | | |
 | P-11 | Fecha de la operación y evidencias de pago | media | aplazada (23-dic-2026) | | |
-| P-12 | Proyecto en consorcio: qué parte se justifica | media | abierta | | |
+| P-12 | Proyecto en consorcio: qué parte se justifica | media | enviada | 23-dic-2026 | |
 
 ## Detalle
 

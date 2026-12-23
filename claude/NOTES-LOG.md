@@ -6,31 +6,27 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
 
 ## Estado actual y cómo seguir
 
-- **Paso del plan:** 2, enviar las preguntas.
-  - El borrador del correo está listo (`docs/26.12.23-preguntas.md`), pero **no se ha enviado**.
-  - Pasos 0, 1 y 4 hechos. El paso 3 tiene hecho el personal. El paso 5 tiene el validador y las versiones validadas, y espera las respuestas.
-- **Versión vigente:** **v0.2** (`artifacts/v0.2/`, commit `c31685f`), que sustituye a la v0.1 para cualquier envío (D-011, aceptada el 23-dic-2026).
+- **Paso del plan:** 2, esperando las respuestas de contabilidad.
+  - El correo salió el 23-dic-2026 con la v0.2 adjunta (`docs/26.12.23-preguntas.md`).
+  - Pasos 0, 1 y 4 hechos. El paso 3 tiene hecho el personal. El paso 5 tiene el validador y las versiones validadas.
+- **Versión vigente y enviada:** **v0.2** (`artifacts/v0.2/`, commit `c31685f`). Sustituye a la v0.1 (D-011, aceptada).
   - Coste de personal: 68.352,30 € (14.355,30 € en 2025 y 53.997,00 € en 2026). Gasto externo: 0.
   - Es una ESTIMACIÓN con coste provisional.
-  - Validación al publicar: 0 fallos y 0 avisos (`docs/09-validacion-v0.2.md`).
-  - Hoy da 1 aviso (O-03): muestra P-10 y P-11 como «abierta», pero se aplazaron después de publicarla.
-  - Bernardo revisó la v0.1 y le pareció bien. La v0.2 tiene las mismas cifras.
-- **Datos:** `data/raw/imputacion_personal.xlsx` es el origen corregido el 23-dic-2026 (D-010): T11 = JGO y «Control presupuestario»!A20 anonimizada. Las horas no cambian.
-- **Pendiente de Bernardo:**
-  - revisar el borrador del correo, enviarlo (con la v0.2 adjunta, si quiere) y confirmar la fecha de envío;
-  - decidir si se publica una v0.3 solo para que los estados de P-10 y P-11 salgan como aplazadas antes de adjuntar la versión al correo; las cifras no cambiarían.
-- **Pendiente de contabilidad**, cuando salga el correo: P-02, P-03, P-04, P-05, P-08 y P-12.
-  - P-01, P-06, P-09, P-10 y P-11 están aplazadas por Bernardo.
-  - P-07 está cerrada.
+  - Al publicarla dio 0 fallos; hoy da 1 aviso (O-03), porque muestra P-10 y P-11 como «abierta». Bernardo la envió tal cual.
+- **Datos:** `data/raw/imputacion_personal.xlsx` es el origen corregido el 23-dic-2026 (D-010).
+- **Pendiente de contabilidad:** P-02, P-03, P-04, P-05, P-08 y P-12, enviadas el 23-dic-2026.
+  - Aplazadas por Bernardo: P-01, P-06, P-09, P-10 y P-11.
+  - Cerrada: P-07.
+- **Pendiente de Bernardo:** nada hasta que lleguen las respuestas.
 - **Cómo repetir lo último:**
   - `pytest`: 86 tests;
-  - `python -m validacion.validar --version 0.2 --informe`: 0 fallos;
-  - la v0.1 da 2 avisos (las iniciales antiguas del T11 y los estados anteriores de las preguntas);
+  - `python -m validacion.validar --version 0.2`;
   - una versión nueva: commit → `publicar_version` → `recalcular_excel.py` → validar con `--informe` → conclusiones → plan, bitácora y commit.
-- **Siguiente paso:**
-  - cuando Bernardo confirme el envío, pasar las preguntas del correo a «enviada» con la fecha;
-  - al llegar cada respuesta, anotarla, aplicarla y, si cambian las cifras, volver a los totales de control y publicar una versión nueva.
-  - P-02, P-04 y P-05 son las que pueden cambiar las cifras.
+- **Siguiente paso, al llegar cada respuesta:**
+  - anotarla en `docs/08` y en la columna «Respondida»;
+  - aplicarla: regla, decisión, código y test;
+  - pasar la pregunta a «cerrada» cuando el cambio esté aplicado;
+  - si cambian las cifras (sobre todo con P-02, P-04 y P-05), volver a los totales de control y publicar una v0.3.
 
 ## Entradas
 
@@ -249,4 +245,10 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
 - `docs/08`: P-10 y P-11 aplazadas (23-dic-2026), con el motivo. Dependen de que haya gasto externo, y P-06 también está aplazada.
 - `docs/26.12.23-preguntas.md`: quedan los puntos 2, 3, 4, 5, 8 y 12. Sigue **sin enviar**.
 - La v0.2 frente a `docs/08` actual da 0 fallos y 1 aviso (O-03): muestra P-10 y P-11 como «abierta». No se ha publicado una v0.3; se pregunta a Bernardo si la quiere antes de adjuntar la versión al correo.
+
+### 2026-12-23 11:36 · Correo de preguntas enviado
+- Bernardo confirmó que el correo ha salido, con la v0.2 adjunta tal cual (sin publicar una v0.3).
+- `docs/08`: P-02, P-03, P-04, P-05, P-08 y P-12 pasan a «enviada» (23-dic-2026).
+- `docs/26.12.23-preguntas.md`: marcado como enviado.
+- Plan: paso 2 en curso, esperando respuestas.
 
