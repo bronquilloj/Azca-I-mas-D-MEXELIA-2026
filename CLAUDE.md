@@ -10,8 +10,8 @@ Los procedimientos de trabajo (totales de control, decisiones y preguntas, publi
 - **No versionar datos** de `data/raw/` ni `data/processed/`. Para obtenerlos: `./scripts/sync_data.sh`.
 - Cada cálculo debe ser **trazable** hasta su registro de origen (celda de horas o nº de asiento). Es un requisito del CDTI.
 - Las horas del Excel actual son una **estimación** («reparto calculado para cuadrar el presupuesto»). No se presenta nada como horas reales hasta que contabilidad lo confirme (P-01, D-004).
-- **Anonimización:** la hoja «Control presupuestario», celda A20, trae un nombre sin anonimizar. No se copia a documentos, código ni artefactos (D-007).
-- Las personas se identifican por su bloque (T1…T13) además de por sus iniciales: hay iniciales repetidas (D-006).
+- **Anonimización:** la hoja «Control presupuestario», celda A20, traía un nombre sin anonimizar. Bernardo corrigió el origen el 23-dic-2026 (D-010), pero la regla sigue: ese texto no se copia a documentos, código ni artefactos, y el código no lee las notas de esa hoja (D-007). Las copias antiguas del origen siguen llevando el nombre: no deben circular.
+- Las personas se identifican por su bloque (T1…T13) además de por sus iniciales (D-006). T4 es JG y T11 es JGO (P-07, 23-dic-2026).
 - Reglas de contabilización en `docs/06-reglas-contabilidad.md`: aplicarlas y mantenerlas al día.
 - Commit y push directamente en `main` salvo que Bernardo indique otra rama.
 

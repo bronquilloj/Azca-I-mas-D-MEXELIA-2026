@@ -104,7 +104,7 @@ def _parametros(ws, d: dict) -> None:
     ws["D6"] = "P-02"
     ws["A7"] = "Redondeo"
     ws["B7"] = "por línea"
-    ws["C7"] = "RP-06 · D-008 (propuesta)"
+    ws["C7"] = "RP-06 · D-008"
     ws["A9"] = "Las celdas amarillas se pueden editar."
 
 

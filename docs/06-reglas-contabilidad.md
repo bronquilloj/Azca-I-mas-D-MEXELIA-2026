@@ -4,7 +4,7 @@ Reglas que aplica el prototipo para decidir qué se imputa y cómo. Cada regla r
 
 > Vienen de BIOREVIVAL, adaptadas a la estructura de MEXELIA.
 >
-> - **Personal:** RP-01, RP-02, RP-04 y RP-05 están aceptadas, porque se aceptaron D-003 a D-006 (22-dic-2026). RP-07 también está aceptada (D-009). RP-06 sigue en propuesta hasta que se acepte o descarte D-008. RP-03 sale de la guía del CDTI.
+> - **Personal:** RP-01, RP-02, RP-04 y RP-05 están aceptadas, porque se aceptaron D-003 a D-006 (22-dic-2026). RP-06 y RP-07 también están aceptadas (D-008 y D-009). RP-03 sale de la guía del CDTI.
 > - **Gastos externos:** las RC siguen en **propuesta** hasta que Bernardo las confirme.
 
 ## Personal
@@ -16,7 +16,7 @@ Reglas que aplica el prototipo para decidir qué se imputa y cómo. Cada regla r
 | RP-03 | Coste imputado = horas × coste/hora, trazable hasta la celda de horas de origen. | Guía CDTI |
 | RP-04 | Cada persona se identifica por su **bloque (T-nn) más sus iniciales**. | Aceptada · D-006 |
 | RP-05 | Mientras las horas sean estimadas, todo artefacto muestra el aviso «ESTIMACIÓN: horas pendientes de contraste con partes reales». | Aceptada · D-004 · P-01 |
-| RP-06 | El coste de cada línea se redondea a céntimos, mitad hacia arriba (como `ROUND` de Excel). Los totales suman líneas ya redondeadas y el coste/hora no se redondea. | Propuesta · D-008 |
+| RP-06 | El coste de cada línea se redondea a céntimos, mitad hacia arriba (como `ROUND` de Excel). Los totales suman líneas ya redondeadas y el coste/hora no se redondea. | Aceptada · D-008 |
 | RP-07 | Se calcula por anualidad, como parámetro: hoy 2025 y 2026 por separado. Las horas que quedan fuera de las anualidades elegidas se informan. | Aceptada · D-009 · P-02 |
 
 RP-01 a RP-07 están implementadas en `src/carga.py` (RP-01, RP-04) y `src/calculos.py` (las demás). Cada línea de coste lleva como supuestos las preguntas de las que depende: P-01 (horas), P-04 (coste) y P-05 (convenio). Los supuestos de coste y de convenio desaparecen cuando se da el coste acreditado de la persona y el año (`CosteAcreditado`).

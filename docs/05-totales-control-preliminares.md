@@ -21,12 +21,12 @@ Calculados el 22-dic-2026 durante el traspaso, leyendo la hoja «Imputación de 
 | T8 | JM | 55 | 210 | 265 | 85 | 65 | 60 | 1.448,70 | 5.531,40 |
 | T9 | DSH | 55 | 205 | 260 | 85 | 65 | 55 | 1.448,70 | 5.399,70 |
 | T10 | KA | 60 | 200 | 260 | 85 | 60 | 55 | 1.580,40 | 5.268,00 |
-| T11 | JG | 0 | 0 | 0 | 0 | 0 | 0 | 0,00 | 0,00 |
+| T11 | JGO | 0 | 0 | 0 | 0 | 0 | 0 | 0,00 | 0,00 |
 | **Total** | | **545** | **2.050** | **2.595** | **860** | **625** | **565** | **14.355,30** | **53.997,00** |
 
 - Total 2025–2026: 2.595 h y **68.352,30 €**.
 - T12 y T13 están vacíos.
-- T4 y T11 tienen las mismas iniciales; se distinguen por el bloque (D-006).
+- T4 es JG y T11 es JGO (P-07). Con el origen corregido del 23-dic-2026 solo cambian estas iniciales: los totales de este documento siguen siendo válidos y los tests los reproducen (D-010).
 - En 2025 las horas son de PT1 (290 h) y PT2 (255 h); PT3 empieza en 2026.
 
 ## Horas por paquete de trabajo

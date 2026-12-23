@@ -25,7 +25,7 @@ PERSONAS = {
     "T8": ("JM", 55, 210, 85, 65, 60),
     "T9": ("DSH", 55, 205, 85, 65, 55),
     "T10": ("KA", 60, 200, 85, 60, 55),
-    "T11": ("JG", 0, 0, 0, 0, 0),
+    "T11": ("JGO", 0, 0, 0, 0, 0),  # P-07: origen corregido el 23-dic-2026
     "T12": (None, 0, 0, 0, 0, 0),
     "T13": (None, 0, 0, 0, 0, 0),
 }
@@ -65,9 +65,9 @@ def test_horas_por_persona_y_anualidad(imp):
         assert [por_pt.get((bloque, pt), 0) for pt in (1, 2, 3)] == [p1, p2, p3], bloque
 
 
-def test_iniciales_repetidas_se_distinguen_por_bloque(imp):
-    assert imp.persona("T4").iniciales == imp.persona("T11").iniciales
-    assert imp.persona("T4").id != imp.persona("T11").id
+def test_t4_y_t11_tienen_iniciales_distintas(imp):
+    # P-07, respondida por Bernardo el 23-dic-2026: T4 es JG y T11 es JGO.
+    assert (imp.persona("T4").id, imp.persona("T11").id) == ("T4 · JG", "T11 · JGO")
 
 
 def test_totales_generales(imp):

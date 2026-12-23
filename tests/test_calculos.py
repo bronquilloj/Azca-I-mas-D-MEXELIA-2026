@@ -112,7 +112,7 @@ def test_real_totales(res_real):
         2025: {"horas": 545, "coste": 14355.30}, 2026: {"horas": 2050, "coste": 53997.00}}
     assert res_real.total_coste == 68352.30
     assert res_real.horas_fuera_de_anualidades == {}
-    assert res_real.personas_sin_horas == ["T11 · JG", "T12", "T13"]
+    assert res_real.personas_sin_horas == ["T11 · JGO", "T12", "T13"]
     assert res_real.avisos_origen == []
 
 

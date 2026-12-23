@@ -8,7 +8,7 @@ Es la copia con nombre estable de `anom-MEXELIA_Imputacion_Formato_Plantilla.xls
 |---|---|---|
 | **Imputación de personal** | 446 × 51 | **Fuente de horas** (D-003) |
 | Resumen | 19 × 44 | Totales por PT y mes; control |
-| Control presupuestario | 66 × 12 | Presupuesto vigente y solicitado, notas y reparto estimado por persona; control. **A20 lleva un nombre sin anonimizar (D-007)** |
+| Control presupuestario | 66 × 12 | Presupuesto vigente y solicitado, notas y reparto estimado por persona; control. **A20 llevaba un nombre sin anonimizar; corregido en el origen del 23-dic-2026 (D-010). No se lee ni se copia (D-007)** |
 | Coste persona y tarea | 341 × 11 | Tarifas por persona (todas a 26,34 €/h) y coste por tarea; estimación |
 | Presupuesto por tarea | 321 × 10 | Horas × tarifa por persona y tarea; estimación |
 
@@ -28,7 +28,7 @@ Usa la misma plantilla de cabecera que BIOREVIVAL (T-nn, GC, Titulación, Person
 |---|---|
 | A | Bloque (`T1`…`T13`), solo en la fila de cabecera del bloque |
 | C | Titulación |
-| D | Iniciales de la persona (en la fila del PT1). **T4 y T11 tienen las mismas iniciales** |
+| D | Iniciales de la persona (en la fila del PT1). T4 es JG y T11 es JGO: en el origen anterior al 23-dic-2026 los dos eran JG (P-07) |
 | E | Cargo |
 | F | Etiqueta de la fila: `TOTAL MEXELIA`, `PTn · …`, `n.m · …` o `horas programadas` |
 | G | Total de horas del proyecto |
