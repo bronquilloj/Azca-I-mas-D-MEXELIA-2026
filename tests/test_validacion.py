@@ -116,6 +116,14 @@ def test_html_sembrado(copia, nombre, cambio, esperados):
     assert esperados <= fallos, f"{nombre}: se esperaban {esperados}, fallos {fallos}"
 
 
+def test_persona_sin_horas_con_otro_identificador_es_aviso(copia):
+    # Caso de la v0.1 tras corregir las iniciales del T11: no cambia importes, pero se avisa.
+    _editar_datos(copia["html"], lambda d: d["personas_sin_horas"].__setitem__(0, "T2 · XX"))
+    res = _validar(copia)
+    assert next(c for c in res if c.id == "I-05").estado == "AVISO"
+    assert not _fallos(res)
+
+
 @pytest.mark.skipif(not NODE, reason="Falta Node")
 def test_html_javascript_roto(copia):
     html = copia["html"].read_text(encoding="utf-8").replace("pintarTodo();\n</script>", "pintarTodo(;\n</script>")

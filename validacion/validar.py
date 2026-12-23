@@ -359,6 +359,11 @@ def validar(carpeta: Path, ruta_origen: Path = ORIGEN, control: dict | None = CO
                 c.fallo(f"HTML {b}: el campo «{campo}» no coincide con la hoja de imputación")
         if p.get("id") != (f"{b} · {o.get('iniciales')}" if o.get("iniciales") else b):
             c.fallo(f"HTML {b}: identificador distinto de «bloque · iniciales» (D-006)")
+    # Personas sin horas: no afecta a importes, pero su identificador debe ser el del origen (aviso).
+    sin_horas = [b if not origen.personas[b].get("iniciales") else f"{b} · {origen.personas[b]['iniciales']}"
+                 for b in origen.personas if b not in esperadas]
+    if list(D.get("personas_sin_horas", [])) != sin_horas:
+        c.aviso(f"HTML: personas sin horas {D.get('personas_sin_horas')} ≠ origen {sin_horas}")
     ws_p = wb_v["Personas"] if "Personas" in wb_v.sheetnames else None
     if ws_p is not None:
         claves = {fila[0] for fila in filas_hoja(ws_p, 4) if isinstance(fila[0], str) and "|" in fila[0]}

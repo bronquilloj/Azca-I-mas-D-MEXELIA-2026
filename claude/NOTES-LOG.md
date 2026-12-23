@@ -6,27 +6,31 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
 
 ## Estado actual y cómo seguir
 
-- **Paso del plan:** 5, validación.
-  - El validador independiente está hecho y la v0.1 validada con 0 fallos (`docs/09-validacion-v0.1.md`).
-  - Faltan las respuestas de contabilidad.
-  - Pasos 0, 1 y 4 hechos. El paso 3 tiene hecho el personal; el gasto externo espera al diario (P-06).
-- **Versión vigente de los artefactos:** **v0.1** (`artifacts/v0.1/`, commit `38526c7`). Coste de personal de 68.352,30 € (14.355,30 € en 2025 y 53.997,00 € en 2026) y gasto externo de 0. Es una ESTIMACIÓN con coste provisional: no es una justificación. No se ha entregado a contabilidad.
-- **Datos:** solo `data/raw/imputacion_personal.xlsx`, con horas **estimadas**. Totales en `docs/05-totales-control-preliminares.md`: 2.595 h (545 h en 2025 y 2.050 h en 2026); 68.352,30 € a 26,34 €/h (14.355,30 € en 2025 y 53.997,00 € en 2026).
+- **Paso del plan:** 2, enviar las preguntas.
+  - El borrador del correo está listo (`docs/26.12.23-preguntas.md`), pero **no se ha enviado**.
+  - Pasos 0, 1 y 4 hechos. El paso 3 tiene hecho el personal. El paso 5 tiene el validador y las versiones validadas, y espera las respuestas.
+- **Versión vigente:** **v0.2** (`artifacts/v0.2/`, commit `c31685f`), que sustituye a la v0.1 para cualquier envío (D-011, propuesta).
+  - Coste de personal: 68.352,30 € (14.355,30 € en 2025 y 53.997,00 € en 2026). Gasto externo: 0.
+  - Es una ESTIMACIÓN con coste provisional.
+  - Validación: 0 fallos, 0 avisos (`docs/09-validacion-v0.2.md`).
+  - Bernardo revisó la v0.1 y le pareció bien. La v0.2 tiene las mismas cifras.
+- **Datos:** `data/raw/imputacion_personal.xlsx` es el origen corregido el 23-dic-2026 (D-010): T11 = JGO y «Control presupuestario»!A20 anonimizada. Las horas no cambian.
 - **Pendiente de Bernardo:**
-  - revisar la v0.1 y decidir si se envía a contabilidad, sola o junto con las preguntas;
-  - aceptar o descartar D-008 (redondeo por línea);
-  - aprobar la redacción revisada de P-01 a P-11 y confirmar cuándo se envían (hasta entonces siguen «abiertas»);
-  - conseguir un Excel de origen sin el nombre de «Control presupuestario»!A20;
-  - decidir si se añade una P-12 sobre el consorcio («TOTAL SOCIO», `docs/01` lo deja por confirmar).
-- **Pendiente de contabilidad:** P-01 a P-11, todas abiertas y **sin enviar**. Las que bloquean son P-01 (horas reales), P-02 (período), P-03 (presupuesto), P-04 (coste por persona) y P-06 (diario).
+  - revisar el borrador del correo, enviarlo (con la v0.2 adjunta, si quiere) y confirmar la fecha de envío;
+  - aceptar o descartar D-011 (la v0.2 sustituye a la v0.1);
+  - decidir qué hacer con los puntos 10 y 11 del correo (gasto externo): sin P-06, el correo no pregunta si hay gasto externo.
+- **Pendiente de contabilidad**, cuando salga el correo: P-02, P-03, P-04, P-05, P-08, P-10, P-11 y P-12.
+  - P-01, P-06 y P-09 están aplazadas por Bernardo.
+  - P-07 está cerrada.
 - **Cómo repetir lo último:**
-  - `pytest`: 84 tests, uno de ellos por cada versión publicada. Los que usan el Excel real se omiten si no está `data/raw/`; los que ejecutan el HTML, sin Node; y los que recalculan el Excel, sin Excel ni LibreOffice;
-  - `python -m validacion.validar --version 0.1 --informe`: 0 fallos, 0 avisos y 18 OK. Conserva las conclusiones escritas a mano;
-  - una versión nueva: commit → `python -m src.publicar_version <v> "<notas>"` → `python .claude/skills/justificacion-id/scripts/recalcular_excel.py artifacts/v<v>/<libro>.xlsx` → validar con `--informe` → conclusiones → plan, bitácora y commit.
-- **Siguiente paso:** depende de Bernardo.
-  - Lo más útil es enviar las preguntas: preparar el correo (`docs/AA.MM.DD-preguntas.md`, un punto por pregunta, sin jerga del repositorio) con la v0.1 adjunta, si Bernardo quiere.
-  - Las respuestas a P-01, P-02, P-04, P-05 y P-06 son las que pueden cambiar las cifras.
-  - El gasto externo (carga del diario, reglas RC) espera a P-06.
+  - `pytest`: 86 tests;
+  - `python -m validacion.validar --version 0.2 --informe`: 0 fallos;
+  - la v0.1 da 2 avisos (las iniciales antiguas del T11 y los estados anteriores de las preguntas);
+  - una versión nueva: commit → `publicar_version` → `recalcular_excel.py` → validar con `--informe` → conclusiones → plan, bitácora y commit.
+- **Siguiente paso:**
+  - cuando Bernardo confirme el envío, pasar las preguntas del correo a «enviada» con la fecha;
+  - al llegar cada respuesta, anotarla, aplicarla y, si cambian las cifras, volver a los totales de control y publicar una versión nueva.
+  - P-02, P-04 y P-05 son las que pueden cambiar las cifras.
 
 ## Entradas
 
@@ -203,3 +207,38 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
   - no sustituye a ninguna versión anterior.
 - Pytest: 84 tests en verde.
 - Plan: paso 4 ✓ y paso 5 ✱. La v0.1 **no se ha enviado** a contabilidad.
+
+### 2026-12-23 11:24 · Respuestas de Bernardo, origen corregido, v0.2 y borrador del correo
+- Bernardo:
+  1. revisó la v0.1 y le pareció bien;
+  2. aprobó las preguntas con cambios: P-01 no aplica («todavía estamos en revisión interna»), P-06 y P-09 tampoco («de momento los datos de Personal de este proyecto de I+D no se detallan en la contabilidad general de la empresa») y P-07 la respondió él (T4 = JG, T11 = JGO);
+  3. aprobó D-008;
+  4. corrigió el Excel de origen (iniciales del T11 y anonimización de «Control presupuestario»!A20);
+  5. pidió añadir P-12 sobre el consorcio;
+  6. pidió actualizar todo antes del borrador del correo.
+- Origen:
+  - comparado con la copia anterior sin reproducir A20: en «Imputación de personal» solo cambia D349 (JG → JGO); cambian también las iniciales del T11 en las hojas auxiliares y A20/A58 de «Control presupuestario»;
+  - A20 ya no contiene ninguna palabra con mayúscula del texto anterior;
+  - copiado con `scripts/sync_data.sh`;
+  - totales de control sin cambios: 2.595 h, 470 celdas, 0 avisos.
+  - La tabla «SOLICITUD ORIGINAL» de «Control presupuestario» sigue con las iniciales antiguas en la fila del T11 (A41). Es una hoja auxiliar que no se usa.
+- `docs/08`:
+  - nuevo estado «aplazada»;
+  - P-01, P-06 y P-09 aplazadas, con fecha y motivo;
+  - P-07 respondida y cerrada, con la corrección aplicada;
+  - P-04 sin la mención a iniciales repetidas;
+  - P-10 sin la referencia a la pregunta 6;
+  - nueva P-12 (consorcio).
+- Decisiones:
+  - D-008 aceptada (RP-06 aceptada en `docs/06`);
+  - D-010 aceptada: origen corregido; D-007 sigue vigente;
+  - D-011 propuesta: la v0.2 sustituye a la v0.1.
+- También se actualizaron `docs/04`, `docs/05`, `CLAUDE.md`, la etiqueta de D-008 en el Excel y los tests de las iniciales del T11. Commit `c31685f`.
+- **v0.2** publicada desde `c31685f`, recalculada (1.058 fórmulas) y validada: 0 fallos y 0 avisos. Conclusiones en `docs/09-validacion-v0.2.md`. Las cifras no cambian.
+- Validador: nueva comprobación de las personas sin horas dentro de I-05, como aviso, con su fallo sembrado. Con ella, la v0.1 frente al origen actual da 0 fallos y 2 avisos: I-05 por «T11 · JG» y O-03 por los estados de las preguntas.
+- Borrador del correo en `docs/26.12.23-preguntas.md`:
+  - un punto por pregunta, numerado con su ID: 2, 3, 4, 5, 8, 10, 11 y 12;
+  - sin jerga del repositorio;
+  - con la v0.2 como adjunto opcional.
+  - **No enviado**: ningún estado ha cambiado a «enviada».
+- Pytest: 86 tests en verde.
