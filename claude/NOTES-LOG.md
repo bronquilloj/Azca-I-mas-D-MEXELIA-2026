@@ -9,18 +9,18 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
 - **Paso del plan:** 2, enviar las preguntas.
   - El borrador del correo está listo (`docs/26.12.23-preguntas.md`), pero **no se ha enviado**.
   - Pasos 0, 1 y 4 hechos. El paso 3 tiene hecho el personal. El paso 5 tiene el validador y las versiones validadas, y espera las respuestas.
-- **Versión vigente:** **v0.2** (`artifacts/v0.2/`, commit `c31685f`), que sustituye a la v0.1 para cualquier envío (D-011, propuesta).
+- **Versión vigente:** **v0.2** (`artifacts/v0.2/`, commit `c31685f`), que sustituye a la v0.1 para cualquier envío (D-011, aceptada el 23-dic-2026).
   - Coste de personal: 68.352,30 € (14.355,30 € en 2025 y 53.997,00 € en 2026). Gasto externo: 0.
   - Es una ESTIMACIÓN con coste provisional.
-  - Validación: 0 fallos, 0 avisos (`docs/09-validacion-v0.2.md`).
+  - Validación al publicar: 0 fallos y 0 avisos (`docs/09-validacion-v0.2.md`).
+  - Hoy da 1 aviso (O-03): muestra P-10 y P-11 como «abierta», pero se aplazaron después de publicarla.
   - Bernardo revisó la v0.1 y le pareció bien. La v0.2 tiene las mismas cifras.
 - **Datos:** `data/raw/imputacion_personal.xlsx` es el origen corregido el 23-dic-2026 (D-010): T11 = JGO y «Control presupuestario»!A20 anonimizada. Las horas no cambian.
 - **Pendiente de Bernardo:**
   - revisar el borrador del correo, enviarlo (con la v0.2 adjunta, si quiere) y confirmar la fecha de envío;
-  - aceptar o descartar D-011 (la v0.2 sustituye a la v0.1);
-  - decidir qué hacer con los puntos 10 y 11 del correo (gasto externo): sin P-06, el correo no pregunta si hay gasto externo.
-- **Pendiente de contabilidad**, cuando salga el correo: P-02, P-03, P-04, P-05, P-08, P-10, P-11 y P-12.
-  - P-01, P-06 y P-09 están aplazadas por Bernardo.
+  - decidir si se publica una v0.3 solo para que los estados de P-10 y P-11 salgan como aplazadas antes de adjuntar la versión al correo; las cifras no cambiarían.
+- **Pendiente de contabilidad**, cuando salga el correo: P-02, P-03, P-04, P-05, P-08 y P-12.
+  - P-01, P-06, P-09, P-10 y P-11 están aplazadas por Bernardo.
   - P-07 está cerrada.
 - **Cómo repetir lo último:**
   - `pytest`: 86 tests;
@@ -242,3 +242,11 @@ Origen: traspaso desde el repositorio de BIOREVIVAL (`84-Azca-I-mas-D`, carpeta 
   - con la v0.2 como adjunto opcional.
   - **No enviado**: ningún estado ha cambiado a «enviada».
 - Pytest: 86 tests en verde.
+
+### 2026-12-23 11:33 · D-011 aceptada; puntos 10 y 11 fuera del correo
+- Bernardo aprobó D-011 (la v0.2 sustituye a la v0.1 para cualquier envío) y pidió quitar del correo los puntos 10 y 11.
+- `docs/decisiones.md`: D-011 aceptada (23-dic-2026).
+- `docs/08`: P-10 y P-11 aplazadas (23-dic-2026), con el motivo. Dependen de que haya gasto externo, y P-06 también está aplazada.
+- `docs/26.12.23-preguntas.md`: quedan los puntos 2, 3, 4, 5, 8 y 12. Sigue **sin enviar**.
+- La v0.2 frente a `docs/08` actual da 0 fallos y 1 aviso (O-03): muestra P-10 y P-11 como «abierta». No se ha publicado una v0.3; se pregunta a Bernardo si la quiere antes de adjuntar la versión al correo.
+

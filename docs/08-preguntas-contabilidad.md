@@ -12,7 +12,7 @@ Registro de las preguntas que el desarrollo necesita que responda contabilidad. 
 **Prioridad:** alta = bloquea el siguiente paso · media = necesaria antes de la validación · baja = mejora.
 
 > Redactadas en el traspaso (22-dic-2026) y revisadas el mismo día tras recalcular los totales. Bernardo aprobó la redacción el 23-dic-2026 con estos cambios:
-> - P-01, P-06 y P-09 quedan aplazadas;
+> - P-01, P-06 y P-09 quedan aplazadas, y P-10 y P-11 también (quitadas del correo el mismo día);
 > - P-07 la respondió él mismo;
 > - se añade P-12.
 >
@@ -31,8 +31,8 @@ Registro de las preguntas que el desarrollo necesita que responda contabilidad. 
 | P-07 | Dos personas con las mismas iniciales | media | cerrada | | 23-dic-2026 (Bernardo) |
 | P-08 | Reparto por persona y PT en «Control presupuestario» | media | abierta | | |
 | P-09 | Partes de horas firmados | media | aplazada (23-dic-2026) | | |
-| P-10 | % de imputación del gasto externo | media | abierta | | |
-| P-11 | Fecha de la operación y evidencias de pago | media | abierta | | |
+| P-10 | % de imputación del gasto externo | media | aplazada (23-dic-2026) | | |
+| P-11 | Fecha de la operación y evidencias de pago | media | aplazada (23-dic-2026) | | |
 | P-12 | Proyecto en consorcio: qué parte se justifica | media | abierta | | |
 
 ## Detalle
@@ -104,12 +104,14 @@ Registro de las preguntas que el desarrollo necesita que responda contabilidad. 
 - **Pregunta:** Si hay gasto externo imputable al proyecto, ¿se imputa el 100 % de cada apunte? Si alguno es parcial, ¿cuál, con qué % y dónde consta?
 - **Para qué:** el importe imputable. Mientras tanto se supone el 100 %.
 - **Nota (23-dic-2026):** se quita la referencia a la pregunta 6, que queda aplazada.
+- **Aplazada (23-dic-2026, Bernardo):** la quitó del correo («quita los puntos 10 y 11»). Depende de que haya gasto externo, y la pregunta sobre el diario (P-06) también está aplazada.
 - **Respuesta:**
 
 ### P-11 · Fecha de la operación y evidencias de pago
 - **Pregunta:** Si hay gasto externo, ¿dónde constan la fecha de factura de cada apunte y el pago correspondiente (banco, remesas)?
 - **Contexto:** la guía exige la fecha del asiento y la de la operación, y el auditor revisa la cadena factura → pago.
 - **Para qué:** completar en cada apunte los campos que exige el CDTI y preparar la muestra que revisará el auditor.
+- **Aplazada (23-dic-2026, Bernardo):** la quitó del correo («quita los puntos 10 y 11»). Depende de que haya gasto externo, y la pregunta sobre el diario (P-06) también está aplazada.
 - **Respuesta:**
 
 ### P-12 · Proyecto en consorcio: qué parte se justifica
