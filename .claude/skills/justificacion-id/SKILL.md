@@ -79,6 +79,7 @@ Cada vez que un intercambio hace avanzar el proyecto (una decisión, un módulo,
 - «Estado actual» es lo primero que lee quien retoma: paso del plan, versión vigente, qué está pendiente y de quién, cómo repetir lo último y siguiente paso técnico. Reescríbelo entero si hace falta; no lo dejes desactualizado.
 - Si el trabajo continúa en otro entorno (p. ej. de Claude Web a Claude Code), abre una bitácora nueva (`NOTES-LOG.2-local.md`) que remita a la anterior, y deja en la anterior solo un enlace.
 - Actualiza `docs/03-plan.md` al cerrar un paso.
+- Si el intercambio cambia lo que tiene que hacer el responsable, actualiza también `claude/WHATS-NOW.md` con el skill `whats-now`, en el mismo commit que la bitácora. Si el proyecto no tiene ese skill, sáltate este paso.
 
 ## Qué no hace este método sin permiso explícito
 
